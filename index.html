@@ -13,9 +13,9 @@
       width: 100% !important;
       display: flex !important;
       align-items: center !important;
-      justify-content: center !important;
-      gap: 10px !important;
-      padding: 12px 14px !important;
+      justify-content: flex-start !important;
+      gap: 12px !important;
+      padding: 12px 16px !important;
       margin-top: 14px !important;
       border-radius: 8px !important;
       border: 1px solid rgba(255, 255, 255, 0.25) !important;
@@ -24,6 +24,7 @@
       font-size: 14px !important;
       font-weight: bold !important;
       cursor: pointer !important;
+      overflow: hidden !important;
     }
 
     #googleLoginBtn.google-btn:hover {
@@ -32,93 +33,62 @@
 
     .google-g {
       font-weight: 900;
-      font-size: 16px;
+      font-size: 17px;
       background: conic-gradient(#ea4335 0 90deg, #4285f4 90deg 180deg, #34a853 180deg 270deg, #fbbc05 270deg 360deg);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    #googleModal {
-      display: none;
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      bottom: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      background: rgba(0, 0, 0, 0.8) !important;
-      z-index: 999999 !important;
+    .live-arrow {
+      display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
-      padding: 16px !important;
-      pointer-events: auto !important;
+      width: 34px !important;
+      height: 24px !important;
+      flex-shrink: 0 !important;
+      animation: arrowColorCycle 2.2s infinite ease-in-out, arrowSlide 1.1s infinite ease-in-out;
     }
 
-    .google-modal {
-      width: 100%;
-      max-width: 360px;
-      background: #1f2937;
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      text-align: left;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    .google-modal h3 {
-      font-size: 16px;
-      margin: 0 0 4px 0;
-      color: #ffffff;
-    }
-
-    .google-modal p {
-      font-size: 12px;
-      color: #9ca3af;
-      margin: 0 0 14px 0;
-    }
-
-    .account-item {
+    .live-arrow svg {
       width: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: flex-start !important;
-      padding: 10px 12px !important;
-      margin-bottom: 8px !important;
-      border-radius: 8px !important;
-      border: 1px solid rgba(255, 255, 255, 0.14) !important;
-      background: #111827 !important;
-      color: #ffffff !important;
-      cursor: pointer !important;
-      text-align: left !important;
+      height: 100% !important;
+      display: block !important;
     }
 
-    .account-item:hover {
-      border-color: #3b82f6 !important;
-      background: #172554 !important;
+    #googleLoginBtn.google-btn:hover .live-arrow {
+      animation: arrowColorCycle 0.8s infinite linear, arrowSlide 0.55s infinite ease-in-out;
     }
 
-    .account-item strong {
-      font-size: 13px;
-      color: #ffffff;
+    @keyframes arrowColorCycle {
+      0% {
+        color: #16a34a;
+        filter: drop-shadow(0 0 4px rgba(22, 163, 74, 0.55));
+      }
+      25% {
+        color: #2563eb;
+        filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.55));
+      }
+      50% {
+        color: #dc2626;
+        filter: drop-shadow(0 0 4px rgba(220, 38, 38, 0.55));
+      }
+      75% {
+        color: #eab308;
+        filter: drop-shadow(0 0 5px rgba(234, 179, 8, 0.65));
+      }
+      100% {
+        color: #16a34a;
+        filter: drop-shadow(0 0 4px rgba(22, 163, 74, 0.55));
+      }
     }
 
-    .account-item span {
-      font-size: 11px;
-      color: #9ca3af;
-    }
-
-    .close-modal-btn {
-      width: 100% !important;
-      margin-top: 6px !important;
-      padding: 9px !important;
-      border: none !important;
-      border-radius: 8px !important;
-      background: #374151 !important;
-      color: #ffffff !important;
-      font-size: 12px !important;
-      cursor: pointer !important;
+    @keyframes arrowSlide {
+      0%, 100% {
+        transform: translateX(0px);
+      }
+      50% {
+        transform: translateX(5px);
+      }
     }
 
     .our-video-box {
@@ -168,9 +138,13 @@
     <input type="password" placeholder="Password"><br><br>
     <button onclick="window.location.href='dashboard.html'">Login</button>
     <p>Don't have an account?</p>
-    <a href="signup.html"><button type="button">Create Account</button></a>
 
-    <button type="button" id="googleLoginBtn" class="google-btn" onclick="document.getElementById('googleModal').style.display='flex';">
+    <button type="button" id="googleLoginBtn" class="google-btn" onclick="directGoogleLogin()">
+      <span class="live-arrow" aria-hidden="true">
+        <svg viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2500/svg">
+          <path d="M2 12H31M31 12L21 4M31 12L21 20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
       <span class="google-g">G</span>
       <span>Continue with Google</span>
     </button>
@@ -191,28 +165,8 @@
     </div>
   </div>
 
-  <!-- Google Account Selector Modal -->
-  <div id="googleModal">
-    <div class="google-modal">
-      <h3>Choose an account</h3>
-      <p>to continue to Follow Fast</p>
-
-      <button type="button" class="account-item" onclick="loginWithGoogle('Akash Baidya', 'akash.google@gmail.com')">
-        <strong>Akash Baidya</strong>
-        <span>akash.google@gmail.com</span>
-      </button>
-
-      <button type="button" class="account-item" onclick="loginWithGoogle('New Google User', 'user.google@gmail.com')">
-        <strong>New Google User</strong>
-        <span>user.google@gmail.com</span>
-      </button>
-
-      <button type="button" class="close-modal-btn" onclick="document.getElementById('googleModal').style.display='none';">Cancel</button>
-    </div>
-  </div>
-
   <script>
-    function loginWithGoogle(name, email) {
+    function directGoogleLogin() {
       var existing = {};
       try {
         existing = JSON.parse(localStorage.getItem("smm_user")) || {};
@@ -222,8 +176,7 @@
       var updatedUser = {
         balance: existing.balance || 0.00,
         spent: existing.spent || 0.00,
-        name: name,
-        email: email
+        loginMethod: "google"
       };
       localStorage.setItem("smm_user", JSON.stringify(updatedUser));
       window.location.href = "dashboard.html";
