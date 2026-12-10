@@ -286,12 +286,12 @@
         "moumita_k", "trisha_d", "neha_sharma", "riya_das", "sweta_roy"
       ];
 
-      // মোট ২,০০০ ইউজারনেম: প্রতি ১০টি ছেলের নামের পর ১টি মেয়ের নাম
+      // মোট ১,০০০ ইউজারনেম: প্রতি ১০টি ছেলের নামের পর ১টি মেয়ের নাম
       var userPool = [];
       var maleCounter = 0;
       var femaleCounter = 0;
 
-      for (var i = 0; i < 2000; i++) {
+      for (var i = 0; i < 1000; i++) {
         var isFemaleSlot = ((i + 1) % 11 === 0);
         var chosenBase = "";
 
@@ -375,11 +375,11 @@
 
         hideTimer = setTimeout(function () {
           toastEl.classList.remove("show");
-        }, 3800);
+        }, 4500);
       }
 
       setTimeout(showNextOrderPopup, 1500);
-      setInterval(showNextOrderPopup, 6000);
+      setInterval(showNextOrderPopup, 9000);
     })();
   </script>
 </body>
